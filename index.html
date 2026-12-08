@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Machine Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <main class="app" aria-label="Quote generator">
+    <article id="quote-box" aria-busy="true">
+      <blockquote id="text" aria-live="polite">Loading quote…</blockquote>
+
+      <div class="divider"></div>
+
+      <div class="bottom-row">
+        <div class="quote-actions">
+          <button id="copy-quote" type="button" aria-label="Copy quote" title="Copy quote">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+
+          <button id="favorite-quote" type="button" aria-label="Add quote to favorites" title="Favorite quote" aria-pressed="false">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <cite id="author"></cite>
+
+        <button id="new-quote" type="button" aria-label="Get a new quote" title="New quote">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+
+    <aside id="favorites-panel" class="favorites-panel" aria-label="Favorite quotes">
+      <button id="favorites-toggle" class="favorites-toggle" type="button" aria-expanded="true" aria-controls="favorites-content">
+        <span>Favorites</span>
+        <span id="favorites-count" class="favorites-count">0</span>
+      </button>
+      <div id="favorites-content">
+        <p id="favorites-empty" class="favorites-empty">No favorite quotes yet.</p>
+        <ul id="favorites-list" class="favorites-list"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
